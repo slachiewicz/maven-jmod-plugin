@@ -29,6 +29,7 @@
     <packaging>pom</packaging>
 
     <properties>
+        <it.compiler.version>3.8.0</it.compiler.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -49,7 +50,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.8.0</version>
+                    <version>${it.compiler.version}</version>
                     <configuration>
                         <release>9</release>
                     </configuration>
