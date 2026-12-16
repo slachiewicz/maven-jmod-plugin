@@ -54,7 +54,7 @@ jobs:
           }
           $pom = 'src/it/mjmod-20-set-main-class/pom.xml'
           (Get-Content $pom -Raw).Replace('<it.compiler.version>3.8.0</it.compiler.version>', "<it.compiler.version>$env:COMPILER_VERSION</it.compiler.version>") | Set-Content $pom
-          mvn -B -ntp -e -Prun-its "-Dinvoker.mavenHome=$maven" "-Dmaven.repo.local=$env:RUNNER_TEMP/jmod-m2" -Dinvoker.test=mjmod-20-set-main-class clean verify
+          mvn -B -ntp -e -Prun-its "-Dinvoker.mavenHome=$maven" "-Dmaven.repo.local=$env:RUNNER_TEMP/jmod-m2" "-Dinvoker.test=mjmod-20-set-main-class" clean verify
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v4
         if: always()
