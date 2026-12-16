@@ -48,6 +48,10 @@ jobs:
           $maven = "$env:RUNNER_TEMP/apache-maven-$env:MAVEN_VERSION"
           $env:PATH = "$maven/bin;$env:PATH"
           mvn -version
+          java -version
+          if (-not (Test-Path "$env:JAVA_HOME/jmods" -PathType Container)) {
+            throw "Select a JDK distribution with packaged system modules for this baseline."
+          }
           $pom = 'src/it/mjmod-20-set-main-class/pom.xml'
           (Get-Content $pom -Raw).Replace('<it.compiler.version>3.8.0</it.compiler.version>', "<it.compiler.version>$env:COMPILER_VERSION</it.compiler.version>") | Set-Content $pom
           mvn -B -ntp -e -Prun-its "-Dinvoker.mavenHome=$maven" "-Dmaven.repo.local=$env:RUNNER_TEMP/jmod-m2" -Dinvoker.test=mjmod-20-set-main-class clean verify
